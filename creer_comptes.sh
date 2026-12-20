@@ -1,6 +1,6 @@
 #!/bin/bash
-# creer_comptes.sh : crée les comptes étudiants à partir d'un fichier CSV
-# Usage : sudo ./creer_comptes.sh [-h] [-n] fichier.csv
+# creer_comptes.sh : crée les comptes étudiants à partir du fichier fichier CSV
+# commande saisie: sudo ./creer_comptes.sh [-h] [-n] fichier.csv
 set -euo pipefail
 
 readonly JOURNAL="/var/log/creer_comptes.log"
@@ -25,7 +25,7 @@ Codes retour : 0 succès, 1 pas root, 2 mauvais usage, 3 erreurs sur des lignes
 FIN
 }
 
-# Affiche un message et l'écrit dans le journal (sauf en simulation)
+# Affiche un message et l'écrit dans le journal
 journaliser() {
     local ligne
     ligne="$(date '+%Y-%m-%d %H:%M:%S') $*"
@@ -48,7 +48,7 @@ creer_groupe() {
     journaliser "Groupe créé : $groupe"
 }
 
-# Crée le répertoire partagé d'un groupe (partie B)
+# Crée le répertoire partagé d'un groupe
 preparer_repertoire_groupe() {
     local groupe="$1"
     local dossier="$BASE_GROUPES/$groupe"
@@ -61,7 +61,7 @@ preparer_repertoire_groupe() {
     chown "root:$groupe" "$dossier" || return 1
     # 2 = SGID : les nouveaux fichiers héritent du groupe
     chmod 2770 "$dossier" || return 1
-    # ACL par défaut : les fichiers créés restent modifiables par le groupe
+    # ici les fichiers créés restent modifiables par le groupe
     setfacl -d -m u::rwx,g::rwx,o::--- "$dossier" || return 1
 }
 
@@ -100,8 +100,7 @@ traiter_ligne() {
         erreurs=$((erreurs + 1))
         return 0
     fi
-    # Refuse les groupes système (sudo, adm...) : GID inférieur à 1000
-    local gid
+    # Refuse les groupes système 
     gid="$(getent group "$groupe" | cut -d: -f3)" || gid=""
     if [[ -n "$gid" ]] && (( gid < 1000 )); then
         journaliser "ERREUR : groupe système interdit '$groupe' pour '$login'"
@@ -153,7 +152,7 @@ main() {
 
     if (( simulation == 0 )); then
         if ! command -v setfacl > /dev/null; then
-            echo "Erreur : installez le paquet acl (sudo apt install acl)." >&2
+            echo "Erreur : installez le paquet acl " >&2
             exit 1
         fi
         touch "$JOURNAL" "$IDENTIFIANTS"
@@ -165,7 +164,7 @@ main() {
     fi
 
     journaliser "Début du traitement de $fichier"
-    # tail saute l'en-tête, tr enlève les \r des fichiers Windows
+    #  ici le tail saute l'en-tête, tr enlève les \r des fichiers Windows
     while IFS=';' read -r login nom prenom groupe || [[ -n "$login" ]]; do
         [[ -z "$login" ]] && continue
         traiter_ligne "$login" "$nom" "$prenom" "$groupe"
