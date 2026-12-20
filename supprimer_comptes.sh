@@ -1,5 +1,5 @@
 #!/bin/bash
-# supprimer_comptes.sh : archive puis supprime les comptes d'un CSV (bonus)
+# supprimer_comptes.sh : archive puis supprime les comptes d'un CSV 
 # Usage : sudo ./supprimer_comptes.sh [-n] fichier.csv
 set -euo pipefail
 
@@ -32,8 +32,7 @@ supprimer_compte() {
         echo "Absent : $login"
         return 0
     fi
-    commentaire="$(getent passwd "$login" | cut -d: -f5)"
-    # Protections : jamais de compte système ni le vôtre, et le nom complet
+    commentaire="$(getent passwd "$login" | cut -d: -f5)
     # et le groupe doivent correspondre à ceux du CSV
     if (( $(id -u "$login") < 1000 )) || [[ "$login" == "${SUDO_USER:-}" ]] \
         || [[ "$(id -gn "$login")" != "$groupe" ]] \
