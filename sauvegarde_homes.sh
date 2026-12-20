@@ -1,6 +1,6 @@
 #!/bin/bash
 # sauvegarde_homes.sh : archive /home et /srv/groupes, garde les 7 dernières
-# commande: sudo ./sauvegarde_homes.sh
+# commande saisie : sudo ./sauvegarde_homes.sh
 set -euo pipefail
 
 readonly DESTINATION="/var/backups/etudiants"
