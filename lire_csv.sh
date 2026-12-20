@@ -1,5 +1,5 @@
 #!/bin/bash
-# Étape 1 : lire le CSV et afficher chaque ligne découpée
+# Étape 1:lire le CSV 
 while IFS=';' read -r login nom prenom groupe || [[ -n "$login" ]]; do
     [[ -z "$login" ]] && continue
     echo "login=$login | nom=$nom | prenom=$prenom | groupe=$groupe"
