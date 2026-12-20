@@ -1,6 +1,6 @@
 #!/bin/bash
 # supprimer_comptes.sh : archive puis supprime les comptes d'un CSV 
-# Usage : sudo ./supprimer_comptes.sh [-n] fichier.csv
+# commande saisie : sudo ./supprimer_comptes.sh [-n] fichier.csv
 set -euo pipefail
 
 readonly ARCHIVES="/var/backups/comptes_supprimes"
