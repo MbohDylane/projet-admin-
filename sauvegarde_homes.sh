@@ -1,6 +1,6 @@
 #!/bin/bash
 # sauvegarde_homes.sh : archive /home et /srv/groupes, garde les 7 dernières
-# Usage : sudo ./sauvegarde_homes.sh
+# commande: sudo ./sauvegarde_homes.sh
 set -euo pipefail
 
 readonly DESTINATION="/var/backups/etudiants"
@@ -40,7 +40,7 @@ if (( code > 1 )) || ! tar -tzf "$archive" > /dev/null; then
 fi
 journaliser "Archive créée : $archive ($(du -h "$archive" | cut -f1))"
 
-# Rotation : le nom contient la date, le tri inverse met les récentes devant
+#  le nom contient la date, le tri inverse met les récentes devant
 find "$DESTINATION" -maxdepth 1 -name 'etudiants_*.tar.gz' \
     | sort -r \
     | tail -n +"$((A_CONSERVER + 1))" \
