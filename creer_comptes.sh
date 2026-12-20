@@ -25,7 +25,7 @@ Codes retour : 0 succès, 1 pas root, 2 mauvais usage, 3 erreurs sur des lignes
 FIN
 }
 
-# Affiche un message et l'écrit dans le journal
+# Affiche un message et l'écrit dans le journal 
 journaliser() {
     local ligne
     ligne="$(date '+%Y-%m-%d %H:%M:%S') $*"
